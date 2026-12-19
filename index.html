@@ -1,0 +1,192 @@
+﻿<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#f4f6fb">
+  <title>Girish Dandappanavar — Software Engineer</title>
+  <style>
+    :root {
+      color-scheme: light;
+      --bg: #f4f6fb;
+      --surface: rgba(255,255,255,.84);
+      --surface-solid: #fff;
+      --text: #172033;
+      --muted: #647089;
+      --line: rgba(30, 46, 78, .1);
+      --accent: #6258e8;
+      --accent-soft: #eeedff;
+      --glow: rgba(97, 88, 232, .18);
+      --shadow: 0 24px 70px rgba(37, 48, 83, .12);
+    }
+    [data-theme="dark"] {
+      color-scheme: dark;
+      --bg: #10131d;
+      --surface: rgba(25, 29, 43, .88);
+      --surface-solid: #191d2b;
+      --text: #f2f3fa;
+      --muted: #a0a8bf;
+      --line: rgba(232, 236, 255, .12);
+      --accent: #a69fff;
+      --accent-soft: #292641;
+      --glow: rgba(138, 126, 255, .2);
+      --shadow: 0 24px 70px rgba(0, 0, 0, .32);
+    }
+    * { box-sizing: border-box; }
+    body {
+      min-height: 100vh;
+      margin: 0;
+      display: grid;
+      place-items: center;
+      padding: 28px 18px;
+      background: radial-gradient(ellipse at 18% 12%, var(--glow), transparent 34%),
+                  radial-gradient(ellipse at 84% 88%, rgba(31, 180, 170, .1), transparent 30%), var(--bg);
+      color: var(--text);
+      font-family: Inter, ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+      transition: background-color .25s ease, color .25s ease;
+    }
+    button { font: inherit; }
+    .page { width: min(100%, 760px); }
+    .topbar { display: flex; justify-content: flex-end; margin-bottom: 14px; }
+    .theme-toggle {
+      display: inline-flex; align-items: center; gap: 9px; padding: 10px 14px;
+      border: 1px solid var(--line); border-radius: 999px; background: var(--surface);
+      color: var(--text); cursor: pointer; box-shadow: 0 5px 18px rgba(20,30,55,.05);
+      transition: transform .2s ease, border-color .2s ease;
+    }
+    .theme-toggle:hover { transform: translateY(-1px); border-color: var(--accent); }
+    .theme-toggle:focus-visible, .copy-button:focus-visible { outline: 3px solid var(--accent); outline-offset: 3px; }
+    .card {
+      position: relative; overflow: hidden; padding: clamp(28px, 6vw, 58px);
+      border: 1px solid var(--line); border-radius: 28px; background: var(--surface);
+      box-shadow: var(--shadow); backdrop-filter: blur(16px);
+    }
+    .card::before { content: ""; position: absolute; width: 230px; height: 230px; top: -118px; right: -80px; border-radius: 50%; background: var(--accent-soft); opacity: .8; }
+    .identity { position: relative; display: flex; align-items: center; gap: 22px; }
+    .avatar {
+      flex: 0 0 82px; width: 82px; height: 82px; display: grid; place-items: center;
+      border-radius: 25px; color: white; font-size: 25px; font-weight: 750; letter-spacing: -.06em;
+      background: linear-gradient(145deg, #8178ff, #4d45ba); box-shadow: 0 12px 28px var(--glow);
+    }
+    .eyebrow { margin: 0 0 8px; color: var(--accent); font-size: 11px; font-weight: 750; letter-spacing: .16em; text-transform: uppercase; }
+    h1 { margin: 0; font-size: clamp(28px, 5.2vw, 43px); line-height: 1.08; letter-spacing: -.045em; }
+    .role { margin: 10px 0 0; color: var(--muted); font-size: clamp(15px, 2.4vw, 18px); line-height: 1.5; }
+    .divider { height: 1px; margin: 34px 0 27px; background: var(--line); }
+    .section-label { margin: 0 0 15px; font-size: 12px; font-weight: 750; letter-spacing: .13em; text-transform: uppercase; }
+    .skills { display: flex; flex-wrap: wrap; gap: 10px; }
+    .skill { padding: 10px 14px; border: 1px solid var(--line); border-radius: 12px; background: var(--surface-solid); color: var(--text); font-size: 14px; font-weight: 600; }
+    .skill span { margin-right: 7px; color: var(--accent); }
+    .footer { display: flex; align-items: center; justify-content: space-between; gap: 18px; margin-top: 34px; }
+    .availability { display: flex; align-items: center; gap: 9px; color: var(--muted); font-size: 13px; }
+    .dot { width: 8px; height: 8px; border-radius: 50%; background: #3ac69a; box-shadow: 0 0 0 4px rgba(58,198,154,.13); }
+    .copy-button { display: inline-flex; align-items: center; justify-content: center; gap: 9px; min-height: 46px; padding: 0 17px; border: 0; border-radius: 13px; background: var(--accent); color: white; font-weight: 700; cursor: pointer; box-shadow: 0 8px 20px var(--glow); transition: transform .2s ease, filter .2s ease; }
+    .copy-button:hover { transform: translateY(-2px); filter: brightness(1.06); }
+    .toast { position: fixed; z-index: 2; left: 50%; bottom: 24px; padding: 12px 17px; border: 1px solid var(--line); border-radius: 12px; background: var(--surface-solid); color: var(--text); box-shadow: var(--shadow); font-size: 14px; opacity: 0; pointer-events: none; transform: translate(-50%, 12px); transition: opacity .2s ease, transform .2s ease; }
+    .toast.show { opacity: 1; transform: translate(-50%, 0); }
+    @media (max-width: 520px) {
+      body { padding: 20px 14px; }
+      .topbar { margin-bottom: 12px; }
+      .card { border-radius: 23px; }
+      .identity { align-items: flex-start; flex-direction: column; gap: 18px; }
+      .avatar { width: 68px; height: 68px; flex-basis: 68px; border-radius: 21px; font-size: 22px; }
+      .divider { margin: 27px 0 23px; }
+      .footer { align-items: stretch; flex-direction: column; margin-top: 28px; }
+      .copy-button { width: 100%; }
+    }
+    @media (prefers-reduced-motion: reduce) { *, *::before, *::after { scroll-behavior: auto !important; transition-duration: .01ms !important; } }
+  </style>
+</head>
+<body>
+  <main class="page">
+    <div class="topbar">
+      <button class="theme-toggle" id="themeToggle" type="button" aria-label="Switch to dark mode">
+        <span id="themeIcon" aria-hidden="true">☾</span><span id="themeText">Dark mode</span>
+      </button>
+    </div>
+    <article class="card" aria-labelledby="name">
+      <div class="identity">
+        <div class="avatar" aria-hidden="true">GD</div>
+        <div>
+          <p class="eyebrow">Personal profile</p>
+          <h1 id="name">Girish Dandappanavar</h1>
+          <p class="role">Full-Stack &amp; Backend Software Engineer</p>
+        </div>
+      </div>
+      <div class="divider"></div>
+      <section aria-labelledby="skillsHeading">
+        <h2 class="section-label" id="skillsHeading">Technical skills</h2>
+        <div class="skills">
+          <span class="skill"><span aria-hidden="true">✦</span>Java Spring Boot</span>
+          <span class="skill"><span aria-hidden="true">✦</span>React</span>
+          <span class="skill"><span aria-hidden="true">✦</span>PostgreSQL</span>
+        </div>
+      </section>
+      <div class="footer">
+        <div class="availability"><span class="dot" aria-hidden="true"></span>Building thoughtful software</div>
+        <button class="copy-button" id="copyEmail" type="button">
+          <span aria-hidden="true">▣</span>Copy Email
+        </button>
+      </div>
+    </article>
+  </main>
+  <div class="toast" id="toast" role="status" aria-live="polite"></div>
+  <script>
+    // Replace this placeholder with your email address.
+    const EMAIL = 'girishdandappanavar10@gmail.com';
+    const root = document.documentElement;
+    const themeToggle = document.getElementById('themeToggle');
+    const themeText = document.getElementById('themeText');
+    const themeIcon = document.getElementById('themeIcon');
+    const toast = document.getElementById('toast');
+    let toastTimer;
+
+    function applyTheme(theme) {
+      root.dataset.theme = theme;
+      const dark = theme === 'dark';
+      themeText.textContent = dark ? 'Light mode' : 'Dark mode';
+      themeIcon.textContent = dark ? '☀' : '☾';
+      themeToggle.setAttribute('aria-label', `Switch to ${dark ? 'light' : 'dark'} mode`);
+      document.querySelector('meta[name="theme-color"]').content = dark ? '#10131d' : '#f4f6fb';
+    }
+
+    let savedTheme = null;
+    try { savedTheme = localStorage.getItem('profile-card-theme'); } catch (_) {}
+    applyTheme(savedTheme === 'dark' ? 'dark' : 'light');
+    themeToggle.addEventListener('click', () => {
+      const next = root.dataset.theme === 'dark' ? 'light' : 'dark';
+      applyTheme(next);
+      try { localStorage.setItem('profile-card-theme', next); } catch (_) {}
+    });
+
+    function showToast(message) {
+      toast.textContent = message;
+      toast.classList.add('show');
+      clearTimeout(toastTimer);
+      toastTimer = setTimeout(() => toast.classList.remove('show'), 2200);
+    }
+
+    async function copyEmail() {
+      try {
+        if (navigator.clipboard && window.isSecureContext) {
+          await navigator.clipboard.writeText(EMAIL);
+        } else {
+          const field = document.createElement('textarea');
+          field.value = EMAIL;
+          field.setAttribute('readonly', '');
+          field.style.position = 'fixed';
+          field.style.opacity = '0';
+          document.body.appendChild(field);
+          field.select();
+          const copied = document.execCommand('copy');
+          field.remove();
+          if (!copied) throw new Error('Copy command failed');
+        }
+        showToast('Email copied to clipboard');
+      } catch (_) {
+        showToast('Could not copy. Please copy: ' + EMAIL);
+      }
+    }
+    document.getElementById('copyEmail').addEventListener('click', copyEmail);
+  </script>
+</body>
+</html>
